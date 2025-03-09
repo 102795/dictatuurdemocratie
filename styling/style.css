@@ -83,10 +83,14 @@ header > h1{
 
 #next{
     position: absolute;
-    left: 55%;
+    left: 58%;
     top: 185%;
-    width: 75px;
-    height: 75px;
+
+}
+
+#next img{
+    height: 60px;
+    width: 65px;
 }
 
 #next:hover{
