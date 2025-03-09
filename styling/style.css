@@ -88,12 +88,20 @@ header > h1{
 
 }
 
-#next img{
+#previous{
+    position: absolute;
+    left: 38%;
+    top: 185%;
+}
+
+#next img, #previous img{
     height: 60px;
     width: 65px;
 }
 
-#next:hover{
+
+
+#next:hover, #previous:hover{
 
     transform: scale(1.1);
     cursor: pointer;
