@@ -138,3 +138,39 @@ footer{
     height: 128px;
     width: 100%;
 }
+
+.navbar{
+    position: absolute;
+  
+    top: 1.5%;
+    left: 70%;
+    
+    border: transparent;
+    background-color: transparent;
+}
+
+#quizselect{
+    font-size: 24px;
+    font-family: headerfont;
+    border: transparent;
+    background-color: transparent;  
+}
+
+#quizselect:hover{
+    cursor: pointer;
+    transform: scale(1.1);
+}
+
+#leaderboard{
+    font-size: 24px;
+    font-family: headerfont;
+    border: transparent;
+    background-color: transparent;  
+    margin-left: 32px;
+}
+
+#leaderboard:hover{
+    cursor: pointer;
+    transform: scale(1.1);
+    
+}
