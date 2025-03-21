@@ -1,35 +1,175 @@
-.navbar{
+@font-face {
+    font-family: headerfont;
+    src: url(../fonts/malisha/Malisha.ttf);
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-image: url("../images/achtergrond.png");
+    overflow-x: hidden;
+}
+
+header {
+    text-align: center;
+    background-color: #7f2222;
+    width: 100%;
+    height: 64px;
+    font-size: 24px;
+    font-family: headerfont;
+}
+
+header h1 {
+    margin: 0;
+    padding: 0;
+    position: relative;
+    top: 4px;
+}
+
+#headerfoto1 {
     position: absolute;
-  
+    top: 3.5%;
+    left: 0;
+    width: 100%;
+    height: 80%;
+    margin-top: 24px;
+}
+
+#headerafronding {
+    position: absolute;
+    top: 84%;
+
+    background-color: #7f2222;
+    width: 100%;
+    height: 64px;
+}
+
+.content {
+    display: flex;
+
+    margin-left: 32px;
+    position: absolute;
+    top: 95%;
+
+    font-family: "EB Garamond", serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+}
+
+.content p {
+    font-size: 16px;
+    position: absolute;
+}
+
+#midden {
+    top: 100%;
+    left: 60%;
+}
+
+#footer {
+    position: absolute;
+    margin-top: 300px;
+    background-color: #7f2222;
+    height: 128px;
+    width: 100%;
+}
+
+.navbar {
+    position: absolute;
+
     top: 1.5%;
     left: 70%;
-    
+
     border: transparent;
     background-color: transparent;
 }
 
-#quizselect{
+#quizselect {
     font-size: 24px;
     font-family: headerfont;
     border: transparent;
-    background-color: transparent;  
+    background-color: transparent;
 }
 
-#quizselect:hover{
+#quizselect:hover {
     cursor: pointer;
     transform: scale(1.1);
 }
 
-#leaderboard{
-    font-size: 24px;
-    font-family: headerfont;
-    border: transparent;
-    background-color: transparent;  
-    margin-left: 32px;
+.leaderboard {
+    display: flex;
+    justify-content: center;
+    align-items: end;
+    gap: 100px;
+    position: relative;
+    height: 1200px;
 }
 
-#leaderboard:hover{
+#leaderboard:hover {
     cursor: pointer;
     transform: scale(1.1);
-    
+}
+
+.circle {
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.silver {
+    width: 300px;
+    height: 300px;
+    background-color: silver;
+    position: relative;
+    top: 50px;
+}
+
+.gold {
+    width: 400px;
+    height: 400px;
+    background-color: gold;
+    position: relative;
+    top: 0px;
+}
+
+.bronze {
+    width: 300px;
+    height: 300px;
+    background-color: #8b4513;
+    position: relative;
+    top: 70px;
+}
+.column {
+    display: flex;
+    flex-direction: column;
+    gap: 100px;
+}
+
+.row {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+}
+
+.dot {
+    width: 50px;
+    height: 50px;
+    background-color: #4d4d4d;
+    border-radius: 50%;
+}
+
+.bar {
+    width: 500px;
+    height: 100px;
+    background-color: #d3d3d3;
+    border-radius: 10px;
+}
+
+.divider {
+    width: 3px;
+    background-color: black;
+    height: 1100px;
+    margin-top: 1000px;
 }

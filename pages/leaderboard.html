@@ -7,39 +7,67 @@
         <link rel="stylesheet" href="/styling/leaderboard.css" />
     </head>
     <body>
-        <header>
-            <h1>Quizzy</h1>
-            <div class="navbar">
-                <button onclick="window.location.href='/';" id="quizselect">HOME</button>
-                <button onclick="window.location.href='quizselect.html';" id="leaderboard">HOME</button>
-                </div>
-            <img id="headerfoto1" src="images/headerfoto1.png" />
-            <div id="headerafronding"></div>
-        </header>
-        <div class="hero">
-            <img src="/images/downloads (8).jpeg" alt="" />
-        </div>
-
-        <div class="container">
-            <div class="item">
-                <div class="circle grey"></div>
-                <div class="text"></div>
-                <div class="text-small"></div>
-            </div>
-            <div class="item1">
-                <div class="circle yellow"></div>
-                <div class="text"></div>
-                <div class="text-small"></div>
-            </div>
-            <div class="item2">
-                <div class="circle brown"></div>
-                <div class="text"></div>
-                <div class="text-small"></div>
-            </div>
-        </div>
-
+        <!DOCTYPE html>
+        <html lang="en">
+            <head>
+                <meta charset="UTF-8" />
+                <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+                <title>Quizzy Democratie Dictatuur leaderboards</title>
+                <link rel="stylesheet" href="styling/leaderboard" />
         
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
+            </head>
+            <body>
+                <header>
+                    <h1>Quizzy</h1>
+        
+                    <div class="navbar">
+                    <button onclick="window.location.href='/pages/quizselect.html';" id="quizselect">QUIZ SELECT</button>
+                    <button onclick="window.location.href='/index.html';" id="leaderboard">HOME</button>
+                    </div>
+        
+                    <img id="headerfoto1" src="/images/downloads (8).jpeg" />
+        
+                    <div id="headerafronding"></div>
+                </header>
+        
+        
+                <div class="leaderboard">
+                    <div class="circle silver"></div>
+                    <div class="circle gold"></div>
+                    <div class="circle bronze"></div>
+                </div>
 
+                <div class="leaderboard">
+                    <div class="column">
+                        <div class="row"><div class="dot"></div><div class="bar"></div></div>
+                        <div class="row"><div class="dot"></div><div class="bar"></div></div>
+                        <div class="row"><div class="dot"></div><div class="bar"></div></div>
+                        <div class="row"><div class="dot"></div><div class="bar"></div></div>
+                        <div class="row"><div class="dot"></div><div class="bar"></div></div>
+                    </div>
+                    
+                    <div class="divider"></div>
+                
+                    <div class="column">
+                        <div class="row"><div class="dot"></div><div class="bar"></div></div>
+                        <div class="row"><div class="dot"></div><div class="bar"></div></div>
+                        <div class="row"><div class="dot"></div><div class="bar"></div></div>
+                        <div class="row"><div class="dot"></div><div class="bar"></div></div>
+                        <div class="row"><div class="dot"></div><div class="bar"></div></div>
+                    </div>
+                </div>
+
+                
+                    
+                   
+                     
+        
+                    
+                        <div id="footer"></div>
+        
         <script src="/scripts/leaderboard.js"></script>
     </body>
 </html>
