@@ -1,0 +1,55 @@
+@font-face {
+    font-family: headerfont;
+    src: url(../fonts/malisha/Malisha.ttf);
+  }
+
+.navbar{
+    position: absolute;
+    display: flex;
+    top: 1.5%;
+    left: 75%;
+    gap: 32px;
+    border: transparent;
+    background-color: transparent;
+    
+}
+
+#quizselect, #leaderboard, #home{
+    margin-top: 6px;
+    font-size: 24px;
+    font-family: headerfont;
+    border: transparent;
+    background-color: transparent;
+  
+}
+
+#quizselect:hover, #leaderboard:hover, #home:hover{
+    cursor: pointer;
+    transform: scale(1.1);
+}
+/*#quizselect{
+    font-size: 24px;
+    font-family: headerfont;
+    border: transparent;
+    background-color: transparent;  
+}
+
+#quizselect:hover{
+    cursor: pointer;
+    transform: scale(1.1);
+}
+
+#leaderboard{
+    font-size: 24px;
+    font-family: headerfont;
+    border: transparent;
+    background-color: transparent;  
+    margin-left: 32px;
+}
+
+#leaderboard:hover{
+    cursor: pointer;
+    transform: scale(1.1);
+    
+}
+*/
