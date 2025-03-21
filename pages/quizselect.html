@@ -3,7 +3,40 @@
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Document</title>
+        <title>Quiz Select</title>
+        <link rel="stylesheet" href="/styling/quizselect.css">
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
+    
     </head>
-    <body></body>
+    <body>
+        <header>
+
+            <div class="navbar">
+                <button onclick="window.location.href='/';" id="quizselect">HOME</button>
+                <button onclick="window.location.href='leaderboard.html';" id="leaderboard">LEADERBOARD</button>
+                </div>
+
+            <h1 id="quizzy" onclick="window.location.href='/';">Quizzy</h1>
+            <div id="headerafronding"></div>
+        </header>
+    
+        <div class="container">
+            <div class="quiz">
+                <button class="quizselector" onclick="location.href='quiz1.html'">Quiz 1 starten</button>
+            </div>
+            <div class="quiz">
+                <button class="quizselector" onclick="location.href='quiz2.html'">Quiz 2 starten</button>
+            </div>
+            <div class="quiz">
+                <button class="quizselector" onclick="location.href='quiz3.html'">Quiz 3 starten</button>
+            </div>
+        </div>
+    
+    <!--Footer-->
+    <footer></footer>
+    
+    </body>
 </html>

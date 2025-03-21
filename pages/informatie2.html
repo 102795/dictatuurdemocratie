@@ -5,12 +5,21 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>Quizzy Democratie Dictatuur2</title>
         <link rel="stylesheet" href="../styling/style.css" />
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
     </head>
     <body>
         <!--Header-->
 
         <header>
             <h1>Quizzy</h1>
+            <div class="navbar">
+                <button onclick="window.location.href='pages/quizselect.html';" id="quizselect">QUIZ SELECT</button>
+                <button onclick="window.location.href='pages/leaderboard.html';" id="leaderboard">LEADERBOARD</button>
+                </div>
+    
             <img id="headerfoto1" src="../images/headerfoto1.png" />
             <div id="headerafronding"></div>
         </header>
@@ -201,22 +210,23 @@
                     exercitationem provident sequi, <br />
                     in possimus deleniti. A, inventore quasi.
                 </p>
+                <div id="previous">
+                    <img
+                        onclick="window.location.href='/';"
+                        src="../images/Arrow2.png"
+                    />
+                </div>
+                <div id="next">
+                    <img
+                        onclick="window.location.href='informatie3.html';"
+                        src="../images/Arrow.png"
+                    />
+                </div>
             </div>
             <!--Dit is het einde van div content-->
 
             <!--Dit is de arrow knop waar je op drukt om naar de 2e pagina te gaan-->
-            <div id="previous">
-                <img
-                    onclick="window.location.href='/';"
-                    src="../images/Arrow2.png"
-                />
-            </div>
-            <div id="next">
-                <img
-                    onclick="window.location.href='informatie3.html';"
-                    src="../images/Arrow.png"
-                />
-            </div>
+
 
             <!--Einde van main content-->
         </main>

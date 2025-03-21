@@ -52,3 +52,18 @@ header > h1{
     width: 100%;
     height: 64px;
 }
+
+De fonts die we gebruiken zijn Malisha (Gedownload in github repo) en EB Garamond (Via google fonts)
+
+
+font-family: "EB Garamond", serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+
+  @font-face {
+    font-family: headerfont;
+    src: url(../fonts/malisha/Malisha.ttf);
+  }
+
+  font-family: headerfont;
