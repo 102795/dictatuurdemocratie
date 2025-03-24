@@ -38,7 +38,7 @@ header h1 {
 .label {
     font-family: headerfont;
     position: absolute;
-    top: 67%;
+    top: 66.5%;
     width: 100%;
     display: flex;
     justify-content: center; 
