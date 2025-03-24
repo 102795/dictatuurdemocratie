@@ -43,6 +43,11 @@ header h1 {
     height: 64px;
 }
 
+#headerafronding h1{
+    margin-top: 5px;
+
+}
+
 .content {
     display: flex;
 
@@ -114,7 +119,7 @@ header h1 {
 #previous {
     position: absolute;
     left: 63%;
-    top: 200%;
+    top: 205%;
 }
 
 #next img,
