@@ -8,51 +8,57 @@
     <link rel="stylesheet" href="../styling/navbar.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
 </head>
 <body>
     
     <!--Header-->
-<header>
+    <header>
+        <h1>QUIZZY</h1>
 
-<h1>QUIZZY</h1>
+        <!--UI BAR-->
+        <div class="navbar">
+            <button onclick="window.location.href='/';" id="home">HOME</button>
+            <button onclick="window.location.href='quizselect.html';" id="quizselect">QUIZ SELECT</button>
+            <button onclick="window.location.href='leaderboard.html';" id="leaderboard">LEADERBOARD</button>
+        </div>
 
-<!--UI BAR-->
-<div class="navbar">
-    <button onclick="window.location.href='/';" id="home">HOME</button>
-    <button onclick="window.location.href='quizselect.html';" id="quizselect">QUIZ SELECT</button>
-    <button onclick="window.location.href='leaderboard.html';" id="leaderboard">LEADERBOARD</button>
+        <img id="fotoquiz" src="../images/democratie.png"/>
+    </header>
+
+    <!--Afronding van de header met label etc-->
+    <div class="label">
+        <h1>DEMOCRATIE QUIZ</h1>
     </div>
 
-<img id="fotoquiz" src="../images/democratie.png"/>
+   <main id="quiz-container" class="hide">
+    <div class="vraag">
+        <h3 id="question-text"></h3>
+    </div>
 
-</header>
+    <div class="container">
+        <div class="antwoorden">
+            <button class="answer-btn" id="antwoord1"></button>
+            <button class="answer-btn" id="antwoord2"></button>
+            <button class="answer-btn" id="antwoord3"></button>
+            <button class="answer-btn" id="antwoord4"></button>
+        </div>
+    </div>
 
-<!--Afronding van de header met label etc-->
-<div class="label">
-    <h1>DEMOCRATIE QUIZ</h1>
-</div>
-
-<!--Main content van de quiz begint hier-->
-<main>
-
-<div class="vraag">
-    <h3>Wat is een kenmerk van democratie?</h3>
-</div>
-
-<div class="container">
-
-<div class="antwoorden">
-    <button onclick="window.location.href='democratiequiz2.html';" id="antwoord1">Vrijheid</button>
-    <button onclick="window.location.href='democratiequiz2.html';" id="antwoord2">Dictatuur</button>
-    <button onclick="window.location.href='democratiequiz2.html';" id="antwoord3">Onderdrukking</button>
-    <button onclick="window.location.href='democratiequiz2.html';" id="antwoord4">Censuur</button>
+    <div class="controls">
+        <button id="start-btn" class="start-btn btn">Start</button>
+        <button id="next-btn" class="next-btn btn hide">Next</button>
+      </div>
 </main>
+
+<!-- Start Quiz Button -->
+<div class="start-container">
+    <button id="start-btn" class="start-btn">Start Quiz</button>
 </div>
 
-<div class="bottomspace"></div>
+    <div class="bottomspace"></div>
 
-<script src="../scripts/democratiequiz.js"></script>
+    <script src="/scripts/democratiequiz.js"></script>
 </body>
 </html>
