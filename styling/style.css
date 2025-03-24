@@ -3,7 +3,7 @@
     src: url(../fonts/malisha/Malisha.ttf);
 }
 
-body {
+body{
     margin: 0;
     padding: 0;
     background-image: url("../images/achtergrond.png");
@@ -61,7 +61,7 @@ header h1 {
     font-style: normal;*/
 }
 
-.content p {
+.content p{
     font-size: 16px;
     position: absolute;
 }
@@ -69,6 +69,12 @@ header h1 {
 #tekstrechts {
     left: 105%;
     width: 100%;
+    
+}
+
+#tekstlinks{
+    margin-left: 56px;
+    margin-top: 32px;
 }
 
 #midden {
@@ -104,12 +110,13 @@ header h1 {
     position: absolute;
     right: 5%;
     top: 185%;
+
 }
 
 #previous {
     position: absolute;
     left: 63%;
-    top: 185%;
+    top: 200%;
 }
 
 #next img,
@@ -193,4 +200,8 @@ footer {
 }
 .welcome {
     margin-top: 20px;
+}
+
+#headerafronding h1{
+    margin-right: 120px;
 }

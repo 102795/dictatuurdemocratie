@@ -1,4 +1,4 @@
-# dictatuurdemocratie
+# dictatuur democratie
 
 
 
