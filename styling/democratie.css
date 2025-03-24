@@ -1,4 +1,3 @@
-/* Existing Styles (no changes) */
 @font-face {
     font-family: headerfont;
     src: url(../fonts/malisha/Malisha.ttf);
@@ -38,7 +37,7 @@ header h1 {
 .label {
     font-family: headerfont;
     position: absolute;
-    top: 66.5%;
+    top: 67%;
     width: 100%;
     display: flex;
     justify-content: center; 
@@ -47,46 +46,83 @@ header h1 {
     background-color: #7F2222;
 }
 
-.vraag {
+.start-container {
     position: absolute;
-    top: 90%;
+    top: 80%;
     width: 100%;
-    text-align: center;
-
-    font-family: "EB Garamond", serif;
-    font-optical-sizing: auto;
-    font-weight: 400;
-    font-style: normal;
-
-    font-size: 32px;
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
 }
 
-.container {
+.start-btn {
+    font-family: "headerfont";
+    background-color: #4A4A4A;
+    border: 4px solid #7F2222;
+    color: white;
+    padding: 15px 30px;
+    font-size: 24px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.start-btn:hover {
+    transform: scale(1.1);
+}
+
+.hide {
+    display: none;
+}
+
+#quiz-container {
+    position: absolute;
+    top: 80%;
     width: 100%;
+}
+
+.vraag {
+    width: 100%;
+    text-align: center;
+    font-family: "headerfont";
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.quiz-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px;
+    box-sizing: border-box;
 }
 
 .antwoorden {
-    position: absolute;
-    top: 100%;
-    left: 38.5%;
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    grid-template-rows: repeat(2, auto); 
-    gap: 16px; 
-    width: 300px; 
-    margin: auto; 
+    grid-template-rows: repeat(2, auto);
+    gap: 16px;
+    width: 80%; /* Adjust as needed */
+    max-width: 600px; /* Maximum width for larger screens */
+    margin: 0 auto 20px; /* Centers the grid and adds bottom margin */
+    justify-content: center;
 }
 
 .answer-btn {
-    font-family: headerfont;
+    font-family: "headerfont";
     background-color: #4A4A4A;
     border: 4px solid #7F2222;
     color: white;
     padding: 16px;
     font-size: 24px;
-    width: 10vw;
     cursor: pointer;
+    min-width: 140px;
+    width: 100%; /* Make buttons fill their grid cells */
+    box-sizing: border-box; /* Include padding in width calculation */
+    text-align: center; /* Center button text */
 }
+
 
 .answer-btn:hover {
     transform: scale(1.1);
@@ -100,21 +136,29 @@ header h1 {
     background-color: rgb(152, 0, 0);
 }
 
+.controls {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.next-btn {
+    font-family: "headerfont";
+    background-color: #4A4A4A;
+    border: 4px solid #7F2222;
+    color: white;
+    padding: 10px 20px;
+    font-size: 20px;
+    cursor: pointer;
+    border-radius: 5px;
+    width: 200px;
+}
+
+.next-btn:hover {
+    transform: scale(1.1);
+}
+
 .bottomspace {
     margin-bottom: 24px;
 }
 
-
-.start-btn, .next-btn {
-    font-size: 1.5rem;
-    font-weight: bold;
-    padding: 10px 20px;
-  }
-  
-  .controls {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
-  
-  

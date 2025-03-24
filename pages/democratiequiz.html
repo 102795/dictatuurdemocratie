@@ -6,7 +6,6 @@
     <title>Democratie Quiz</title>
     <link rel="stylesheet" href="../styling/democratie.css">
     <link rel="stylesheet" href="../styling/navbar.css">
-
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
@@ -27,35 +26,35 @@
         <img id="fotoquiz" src="../images/democratie.png"/>
     </header>
 
-    <!--Afronding van de header met label etc-->
+    <!--Quiz Title-->
     <div class="label">
         <h1>DEMOCRATIE QUIZ</h1>
     </div>
 
-   <main id="quiz-container" class="hide">
-    <div class="vraag">
-        <h3 id="question-text"></h3>
+    <!-- Start Quiz Button -->
+    <div class="start-container">
+        <button id="start-btn" class="start-btn">Start Quiz</button>
     </div>
 
-    <div class="container">
-        <div class="antwoorden">
-            <button class="answer-btn" id="antwoord1"></button>
-            <button class="answer-btn" id="antwoord2"></button>
-            <button class="answer-btn" id="antwoord3"></button>
-            <button class="answer-btn" id="antwoord4"></button>
+    <!-- Quiz Container -->
+    <main id="quiz-container" class="hide">
+        <div class="vraag">
+            <h3 id="question-text"></h3>
         </div>
-    </div>
 
-    <div class="controls">
-        <button id="start-btn" class="start-btn btn">Start</button>
-        <button id="next-btn" class="next-btn btn hide">Next</button>
-      </div>
-</main>
-
-<!-- Start Quiz Button -->
-<div class="start-container">
-    <button id="start-btn" class="start-btn">Start Quiz</button>
-</div>
+        <div class="quiz-content">
+            <div class="antwoorden">
+                <button class="answer-btn" id="antwoord1"></button>
+                <button class="answer-btn" id="antwoord2"></button>
+                <button class="answer-btn" id="antwoord3"></button>
+                <button class="answer-btn" id="antwoord4"></button>
+            </div>
+            
+            <div class="controls">
+                <button id="next-btn" class="next-btn btn hide">Next Question</button>
+            </div>
+        </div>
+    </main>
 
     <div class="bottomspace"></div>
 
