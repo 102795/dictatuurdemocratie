@@ -6,17 +6,42 @@
         <title>Quizzy Democratie Dictatuur leaderboards</title>
         <link rel="stylesheet" href="styling/style.css" />
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap"
+            rel="stylesheet"
+        />
     </head>
     <body>
         <header>
+            <div id="loginPopup" class="popup">
+                <h2>Login</h2>
+                <input type="text" id="username" placeholder="Gebruikersnaam" />
+                <input type="password" id="password" placeholder="Wachtwoord" />
+                <button onclick="login()">Inloggen</button>
+            </div>
+
+            <div id="welcomeMessage" class="welcome" style="display: none">
+                <p>Welkom, <span id="userDisplay"></span>!</p>
+                <button onclick="logout()">Uitloggen</button>
+            </div>
+
             <h1>QUIZZY</h1>
 
             <div class="navbar">
-            <button onclick="window.location.href='pages/quizselect.html';" id="quizselect">QUIZ SELECT</button>
-            <button onclick="window.location.href='pages/leaderboard.html';" id="leaderboard">LEADERBOARD</button>
+                <button
+                    onclick="window.location.href='pages/quizselect.html';"
+                    id="quizselect"
+                >
+                    QUIZ SELECT
+                </button>
+                <button
+                    onclick="window.location.href='pages/leaderboard.html';"
+                    id="leaderboard"
+                >
+                    LEADERBOARD
+                </button>
             </div>
 
             <img id="headerfoto1" src="images/headerfoto1.png" />
@@ -221,7 +246,6 @@
             <!--Dit is het einde van div content-->
 
             <!--Dit is de arrow knop waar je op drukt om naar de 2e pagina te gaan-->
-
 
             <!--Einde van main content-->
         </main>
