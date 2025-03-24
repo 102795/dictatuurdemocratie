@@ -19,12 +19,12 @@ document.addEventListener('DOMContentLoaded', function() {
             ]
         },
         {
-            question: 'vraag',
+            question: 'Democratie',
             answers: [
-                { text: '', correct: false },
-                { text: '', correct: true },
-                { text: '', correct: false },
-                { text: '', correct: false }
+                { text: 'a', correct: false },
+                { text: 'b', correct: true },
+                { text: 'c', correct: false },
+                { text: 'd', correct: false }
             ]
         },
         {
