@@ -1,9 +1,10 @@
+/* Existing Styles (no changes) */
 @font-face {
     font-family: headerfont;
     src: url(../fonts/malisha/Malisha.ttf);
-  }
+}
 
-body{
+body {
     margin: 0;
     padding: 0;
     background-image: url("../images/achtergrond.png");
@@ -19,14 +20,13 @@ header {
     background-color: #7F2222;
 }
 
-
-header h1{
+header h1 {
     text-align: center;
     font-family: headerfont;
     font-size: 48px;
 }
 
-#fotoquiz{
+#fotoquiz {
     position: absolute;
     top: 4.5%;
     left: 0;
@@ -35,7 +35,7 @@ header h1{
     margin-top: 24px;
 }
 
-.label{
+.label {
     font-family: headerfont;
     position: absolute;
     top: 67%;
@@ -47,26 +47,20 @@ header h1{
     background-color: #7F2222;
 }
 
-.vraag{
-    
+.vraag {
     position: absolute;
     top: 90%;
     width: 100%;
     text-align: center;
-
-    font-family: "EB Garamond", serif;
-    font-optical-sizing: auto;
-    font-weight: 400;
-    font-style: normal;
-
+    font-family: headerfont;
     font-size: 32px;
 }
-.container{
+
+.container {
     width: 100%;
 }
 
-.antwoorden{
-    
+.antwoorden {
     position: absolute;
     top: 100%;
     left: 38.5%;
@@ -76,28 +70,46 @@ header h1{
     gap: 16px; 
     width: 300px; 
     margin: auto; 
-
 }
 
-#antwoord1, #antwoord2, #antwoord3, #antwoord4{
-    font-family: "EB Garamond", serif;
-    font-optical-sizing: auto;
-    font-weight: 400;
-    font-style: normal;
+.answer-btn {
+    font-family: headerfont;
     background-color: #4A4A4A;
     border: 4px solid #7F2222;
     color: white;
     padding: 16px;
     font-size: 24px;
     width: 10vw;
-}
-
-#antwoord1:hover, #antwoord2:hover, #antwoord3:hover, #antwoord4:hover{
-    transform: scale(1.1);
     cursor: pointer;
-    
 }
 
-.bottomspace{
+.answer-btn:hover {
+    transform: scale(1.1);
+}
+
+.answer-btn.correct {
+    background-color: green;
+}
+
+.answer-btn.wrong {
+    background-color: rgb(152, 0, 0);
+}
+
+.bottomspace {
     margin-bottom: 24px;
 }
+
+
+.start-btn, .next-btn {
+    font-size: 1.5rem;
+    font-weight: bold;
+    padding: 10px 20px;
+  }
+  
+  .controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  
