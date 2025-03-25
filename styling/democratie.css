@@ -162,3 +162,7 @@ header h1 {
     margin-bottom: 24px;
 }
 
+#quizcompleted{
+    position: absolute;
+    top: 100%;
+}

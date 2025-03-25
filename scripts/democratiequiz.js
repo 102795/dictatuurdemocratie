@@ -7,6 +7,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const startContainer = document.querySelector('.start-container');
 
     let currentQuestionIndex = 0;
+    let score = 0;
 
     const questions = [
         {
@@ -19,60 +20,89 @@ document.addEventListener('DOMContentLoaded', function() {
             ]
         },
         {
-            question: 'Democratie',
+            question: 'Wat is democratie?',
             answers: [
-                { text: 'a', correct: false },
-                { text: 'b', correct: true },
-                { text: 'c', correct: false },
-                { text: 'd', correct: false }
+                { text: 'Dictatuur', correct: false },
+                { text: 'Volk', correct: true },
+                { text: 'Rijkdom', correct: false },
+                { text: 'Koning', correct: false }
             ]
         },
         {
-            question: 'vraag',
+            question: 'Welk type democratie kent Nederland?',
             answers: [
-                { text: '', correct: false },
-                { text: '', correct: true },
-                { text: '', correct: false },
-                { text: '', correct: false }
+                { text: 'Direct', correct: false },
+                { text: 'Parlementair', correct: true },
+                { text: 'Autocratie', correct: false },
+                { text: 'Oligarchie', correct: false }
             ]
         },
         {
-            question: 'vraag',
+            question: 'Wat is een kenmerk van een democratische rechtsstaat?',
             answers: [
-                { text: '', correct: false },
-                { text: '', correct: true },
-                { text: '', correct: false },
-                { text: '', correct: false }
+                { text: 'Censuur', correct: false },
+                { text: 'Grondrechten', correct: true },
+                { text: 'Dwang', correct: false },
+                { text: 'Corruptie', correct: false }
             ]
         },
         {
-            question: 'vraag',
+            question: 'Wie maakt de wetten in Nederland?',
             answers: [
-                { text: '', correct: false },
-                { text: '', correct: true },
-                { text: '', correct: false },
-                { text: '', correct: false }
+                { text: 'Koning', correct: false },
+                { text: 'Parlement', correct: true },
+                { text: 'Burgers', correct: false },
+                { text: 'Politie', correct: false }
             ]
         },
         {
-            question: 'vraag',
+            question: 'Wat is een referendum?',
             answers: [
-                { text: '', correct: false },
-                { text: '', correct: true },
-                { text: '', correct: false },
-                { text: '', correct: false }
+                { text: 'Belasting', correct: false },
+                { text: 'Volksstemming', correct: true },
+                { text: 'Dictatuur', correct: false },
+                { text: 'Oorlog', correct: false }
             ]
         },
         {
-            question: 'vraag',
+            question: 'Wat betekent trias politica?',
             answers: [
-                { text: '', correct: false },
-                { text: '', correct: true },
-                { text: '', correct: false },
-                { text: '', correct: false }
+                { text: 'Eénmacht', correct: false },
+                { text: 'Driemachten', correct: true },
+                { text: 'Volksstem', correct: false },
+                { text: 'Regering', correct: false }
             ]
         },
+        {
+            question: 'Wie is het staatshoofd van Nederland?',
+            answers: [
+                { text: 'Premier', correct: false },
+                { text: 'Koning', correct: true },
+                { text: 'Minister', correct: false },
+                { text: 'Voorzitter', correct: false }
+            ]
+        },
+        {
+            question: 'Welke macht controleert de regering?',
+            answers: [
+                { text: 'Uitvoerend', correct: false },
+                { text: 'Wetgevend', correct: true },
+                { text: 'Rechterlijk', correct: false },
+                { text: 'Politie', correct: false }
+            ]
+        },
+        {
+            question: 'Hoe vaak zijn er Tweede Kamerverkiezingen?',
+            answers: [
+                { text: '2 jaar', correct: false },
+                { text: '4 jaar', correct: true },
+                { text: '6 jaar', correct: false },
+                { text: '8 jaar', correct: false }
+            ]
+        },
+        
     ];
+    
 
     // Start button click handler
     startButton.addEventListener('click', startQuiz);
@@ -80,6 +110,7 @@ document.addEventListener('DOMContentLoaded', function() {
     function startQuiz() {
         startContainer.classList.add('hide');
         quizContainer.classList.remove('hide');
+        score = 0;
         showQuestion(questions[currentQuestionIndex]);
     }
 
@@ -96,29 +127,42 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     function selectAnswer(selectedButton, isCorrect) {
-        // Highlight the selected answer
         selectedButton.classList.add(isCorrect ? 'correct' : 'wrong');
 
-        // Disable all buttons after answering
+        if (isCorrect) {
+            score++;
+        }
+
         answerButtons.forEach(button => {
             button.disabled = true;
         });
 
-        // Show the next button
         nextButton.classList.remove('hide');
     }
 
-    // Next button click handler
     nextButton.addEventListener('click', () => {
         currentQuestionIndex++;
         if (currentQuestionIndex < questions.length) {
             showQuestion(questions[currentQuestionIndex]);
         } else {
-            alert("Quiz Completed! 🎉");
-            // Reset quiz
+            let percentage = (score / questions.length) * 100;
+            let message = "";
+    
+            if (percentage === 100) {
+                message = "🌟 Perfecte score! Geweldig gedaan! 🎉";
+            } else if (percentage >= 80) {
+                message = "👍 Geweldig werk! Je bent bijna perfect!";
+            } else if (percentage >= 50) {
+                message = "🙂 Goed gedaan! Maar er is ruimte voor verbetering.";
+            } else {
+                message = "😅 Blijf oefenen! Je kunt het beter doen de volgende keer.";
+            }
+    
+            alert(`Quiz voltooid! 🎉 Je score: ${score}/${questions.length} (${percentage}%)\n${message}`);
+    
             currentQuestionIndex = 0;
+            score = 0; 
             quizContainer.classList.add('hide');
             startContainer.classList.remove('hide');
         }
-    });
-});
+    });});
