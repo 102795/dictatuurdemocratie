@@ -23,8 +23,8 @@ document.addEventListener('DOMContentLoaded', function() {
             question: 'Wat is democratie?',
             answers: [
                 { text: 'Dictatuur', correct: false },
-                { text: 'Volk', correct: true },
                 { text: 'Rijkdom', correct: false },
+                { text: 'Volk', correct: true },
                 { text: 'Koning', correct: false }
             ]
         },
@@ -32,9 +32,9 @@ document.addEventListener('DOMContentLoaded', function() {
             question: 'Welk type democratie kent Nederland?',
             answers: [
                 { text: 'Direct', correct: false },
-                { text: 'Parlementair', correct: true },
+                { text: 'Oligarchie', correct: false },
                 { text: 'Autocratie', correct: false },
-                { text: 'Oligarchie', correct: false }
+                { text: 'Parlementair', correct: true }
             ]
         },
         {
@@ -49,8 +49,8 @@ document.addEventListener('DOMContentLoaded', function() {
         {
             question: 'Wie maakt de wetten in Nederland?',
             answers: [
-                { text: 'Koning', correct: false },
                 { text: 'Parlement', correct: true },
+                { text: 'Koning', correct: false },
                 { text: 'Burgers', correct: false },
                 { text: 'Politie', correct: false }
             ]
@@ -59,8 +59,8 @@ document.addEventListener('DOMContentLoaded', function() {
             question: 'Wat is een referendum?',
             answers: [
                 { text: 'Belasting', correct: false },
-                { text: 'Volksstemming', correct: true },
                 { text: 'Dictatuur', correct: false },
+                { text: 'Volksstemming', correct: true },
                 { text: 'Oorlog', correct: false }
             ]
         },
@@ -68,8 +68,8 @@ document.addEventListener('DOMContentLoaded', function() {
             question: 'Wat betekent trias politica?',
             answers: [
                 { text: 'Eénmacht', correct: false },
-                { text: 'Driemachten', correct: true },
                 { text: 'Volksstem', correct: false },
+                { text: 'Driemachten', correct: true },
                 { text: 'Regering', correct: false }
             ]
         },
@@ -85,8 +85,8 @@ document.addEventListener('DOMContentLoaded', function() {
         {
             question: 'Welke macht controleert de regering?',
             answers: [
-                { text: 'Uitvoerend', correct: false },
                 { text: 'Wetgevend', correct: true },
+                { text: 'Uitvoerend', correct: false },
                 { text: 'Rechterlijk', correct: false },
                 { text: 'Politie', correct: false }
             ]
@@ -100,22 +100,35 @@ document.addEventListener('DOMContentLoaded', function() {
                 { text: '8 jaar', correct: false }
             ]
         },
-        
     ];
-    
 
-    // Start button click handler
+
+    function shuffleArray(arr) {
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]]; // Swap elementen
+        }
+    }
+
+
     startButton.addEventListener('click', startQuiz);
 
     function startQuiz() {
+
+        shuffleArray(questions);
         startContainer.classList.add('hide');
         quizContainer.classList.remove('hide');
         score = 0;
+        currentQuestionIndex = 0;
         showQuestion(questions[currentQuestionIndex]);
     }
 
     function showQuestion(question) {
         questionText.innerText = question.question;
+
+       
+        shuffleArray(question.answers);
+
         nextButton.classList.add('hide');
 
         answerButtons.forEach((button, index) => {
@@ -165,4 +178,5 @@ document.addEventListener('DOMContentLoaded', function() {
             quizContainer.classList.add('hide');
             startContainer.classList.remove('hide');
         }
-    });});
+    });
+});
