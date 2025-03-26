@@ -1,228 +1,182 @@
-document.addEventListener("DOMContentLoaded", function () {
-    const startButton = document.getElementById("start-btn");
-    const nextButton = document.getElementById("next-btn");
-    const answerButtons = document.querySelectorAll(".answer-btn");
-    const questionText = document.getElementById("question-text");
-    const quizContainer = document.getElementById("quiz-container");
-    const startContainer = document.querySelector(".start-container");
+document.addEventListener('DOMContentLoaded', function() {
+    const startButton = document.getElementById('start-btn');
+    const nextButton = document.getElementById('next-btn');
+    const answerButtons = document.querySelectorAll('.answer-btn');
+    const questionText = document.getElementById('question-text');
+    const quizContainer = document.getElementById('quiz-container');
+    const startContainer = document.querySelector('.start-container');
 
     let currentQuestionIndex = 0;
+    let score = 0;
 
     const questions = [
         {
-            question: "Wat is een kenmerk van dictatuur?",
+            question: 'Wat is een kenmerk van democratie?',
             answers: [
-                { text: "Vrijheid", correct: false },
-                { text: "Persoonsverheerlijking", correct: true },
-                { text: "Onderdrukking", correct: false },
-                { text: "Censuur", correct: false },
-            ],
+                { text: 'Vrijheid', correct: true },
+                { text: 'Dictatuur', correct: false },
+                { text: 'Onderdrukking', correct: false },
+                { text: 'Censuur', correct: false }
+            ]
         },
         {
-            question: "vraag",
+            question: 'Wat is democratie?',
             answers: [
-                { text: "a", correct: false },
-                { text: "b", correct: true },
-                { text: "c", correct: false },
-                { text: "d", correct: false },
-            ],
+                { text: 'Dictatuur', correct: false },
+                { text: 'Rijkdom', correct: false },
+                { text: 'Volk', correct: true },
+                { text: 'Koning', correct: false }
+            ]
         },
         {
-            question: "vraag",
+            question: 'Welk type democratie kent Nederland?',
             answers: [
-                { text: "", correct: false },
-                { text: "", correct: true },
-                { text: "", correct: false },
-                { text: "", correct: false },
-            ],
+                { text: 'Direct', correct: false },
+                { text: 'Oligarchie', correct: false },
+                { text: 'Autocratie', correct: false },
+                { text: 'Parlementair', correct: true }
+            ]
         },
         {
-            question: "vraag",
+            question: 'Wat is een kenmerk van een democratische rechtsstaat?',
             answers: [
-                { text: "", correct: false },
-                { text: "", correct: true },
-                { text: "", correct: false },
-                { text: "", correct: false },
-            ],
+                { text: 'Censuur', correct: false },
+                { text: 'Grondrechten', correct: true },
+                { text: 'Dwang', correct: false },
+                { text: 'Corruptie', correct: false }
+            ]
         },
         {
-            question: "vraag",
+            question: 'Wie maakt de wetten in Nederland?',
             answers: [
-                { text: "", correct: false },
-                { text: "", correct: true },
-                { text: "", correct: false },
-                { text: "", correct: false },
-            ],
+                { text: 'Parlement', correct: true },
+                { text: 'Koning', correct: false },
+                { text: 'Burgers', correct: false },
+                { text: 'Politie', correct: false }
+            ]
         },
         {
-            question: "vraag",
+            question: 'Wat is een referendum?',
             answers: [
-                { text: "", correct: false },
-                { text: "", correct: true },
-                { text: "", correct: false },
-                { text: "", correct: false },
-            ],
+                { text: 'Belasting', correct: false },
+                { text: 'Dictatuur', correct: false },
+                { text: 'Volksstemming', correct: true },
+                { text: 'Oorlog', correct: false }
+            ]
         },
         {
-            question: "vraag",
+            question: 'Wat betekent trias politica?',
             answers: [
-                { text: "", correct: false },
-                { text: "", correct: true },
-                { text: "", correct: false },
-                { text: "", correct: false },
-            ],
+                { text: 'Eénmacht', correct: false },
+                { text: 'Volksstem', correct: false },
+                { text: 'Driemachten', correct: true },
+                { text: 'Regering', correct: false }
+            ]
         },
         {
-            question: "vraag",
+            question: 'Wie is het staatshoofd van Nederland?',
             answers: [
-                { text: "", correct: false },
-                { text: "", correct: true },
-                { text: "", correct: false },
-                { text: "", correct: false },
-            ],
+                { text: 'Premier', correct: false },
+                { text: 'Koning', correct: true },
+                { text: 'Minister', correct: false },
+                { text: 'Voorzitter', correct: false }
+            ]
         },
         {
-            question: "vraag",
+            question: 'Welke macht controleert de regering?',
             answers: [
-                { text: "", correct: false },
-                { text: "", correct: true },
-                { text: "", correct: false },
-                { text: "", correct: false },
-            ],
+                { text: 'Wetgevend', correct: true },
+                { text: 'Uitvoerend', correct: false },
+                { text: 'Rechterlijk', correct: false },
+                { text: 'Politie', correct: false }
+            ]
         },
         {
-            question: "vraag",
+            question: 'Hoe vaak zijn er Tweede Kamerverkiezingen?',
             answers: [
-                { text: "", correct: false },
-                { text: "", correct: true },
-                { text: "", correct: false },
-                { text: "", correct: false },
-            ],
+                { text: '2 jaar', correct: false },
+                { text: '4 jaar', correct: true },
+                { text: '6 jaar', correct: false },
+                { text: '8 jaar', correct: false }
+            ]
         },
     ];
 
-    // Start button click handler
-    startButton.addEventListener("click", startQuiz);
+
+    function shuffleArray(arr) {
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]]; // Swap elementen
+        }
+    }
+
+
+    startButton.addEventListener('click', startQuiz);
 
     function startQuiz() {
-        startContainer.classList.add("hide");
-        quizContainer.classList.remove("hide");
+
+        shuffleArray(questions);
+        startContainer.classList.add('hide');
+        quizContainer.classList.remove('hide');
+        score = 0;
+        currentQuestionIndex = 0;
         showQuestion(questions[currentQuestionIndex]);
     }
 
     function showQuestion(question) {
         questionText.innerText = question.question;
-        nextButton.classList.add("hide");
+
+       
+        shuffleArray(question.answers);
+
+        nextButton.classList.add('hide');
 
         answerButtons.forEach((button, index) => {
             button.innerText = question.answers[index].text;
-            button.classList.remove("correct", "wrong");
+            button.classList.remove('correct', 'wrong');
             button.disabled = false;
-            button.onclick = () =>
-                selectAnswer(button, question.answers[index].correct);
+            button.onclick = () => selectAnswer(button, question.answers[index].correct);
         });
     }
 
     function selectAnswer(selectedButton, isCorrect) {
-        // Highlight the selected answer
-        selectedButton.classList.add(isCorrect ? "correct" : "wrong");
+        selectedButton.classList.add(isCorrect ? 'correct' : 'wrong');
 
-        // Disable all buttons after answering
-        answerButtons.forEach((button) => {
+        if (isCorrect) {
+            score++;
+        }
+
+        answerButtons.forEach(button => {
             button.disabled = true;
         });
 
-        // Show the next button
-        nextButton.classList.remove("hide");
+        nextButton.classList.remove('hide');
     }
 
-    // Next button click handler
-    nextButton.addEventListener("click", () => {
+    nextButton.addEventListener('click', () => {
         currentQuestionIndex++;
         if (currentQuestionIndex < questions.length) {
             showQuestion(questions[currentQuestionIndex]);
         } else {
-            alert("Quiz Completed! 🎉");
-            // Reset quiz
+            let percentage = (score / questions.length) * 100;
+            let message = "";
+    
+            if (percentage === 100) {
+                message = "🌟 Perfecte score! Geweldig gedaan! 🎉";
+            } else if (percentage >= 80) {
+                message = "👍 Geweldig werk! Je bent bijna perfect!";
+            } else if (percentage >= 50) {
+                message = "🙂 Goed gedaan! Maar er is ruimte voor verbetering.";
+            } else {
+                message = "😅 Blijf oefenen! Je kunt het beter doen de volgende keer.";
+            }
+    
+            alert(`Quiz voltooid! 🎉 Je score: ${score}/${questions.length} (${percentage}%)\n${message}`);
+    
             currentQuestionIndex = 0;
-            quizContainer.classList.add("hide");
-            startContainer.classList.remove("hide");
+            score = 0; 
+            quizContainer.classList.add('hide');
+            startContainer.classList.remove('hide');
         }
     });
 });
-const questions = [
-    {
-        type: "multiple-choice",
-        question: "Wat is een kenmerk van dictatuur?",
-        answers: [
-            { text: "Vrijheid", correct: false },
-            { text: "Persoonsverheerlijking", correct: true },
-            { text: "Onderdrukking", correct: false },
-            { text: "Censuur", correct: false },
-        ],
-    },
-    {
-        type: "open",
-        question: "Wat is een kenmerk van een dictatuur?",
-        correctAnswer:
-            "Een dictatuur wordt gekenmerkt door één heerser of een kleine groep die alle macht heeft en geen democratische controle toelaat.",
-    },
-];
-
-const openQuestionContainer = document.querySelector(
-    ".open-question-container"
-);
-const openQuestionText = document.getElementById("open-question-text");
-const openAnswerInput = document.getElementById("open-answer");
-const submitAnswerButton = document.getElementById("submit-answer");
-const reviewContainer = document.getElementById("review-container");
-const correctAnswerText = document.getElementById("correct-answer");
-const selfEvaluateYes = document.getElementById("self-evaluate-yes");
-const selfEvaluateNo = document.getElementById("self-evaluate-no");
-
-function showQuestion(question) {
-    if (question.type === "multiple-choice") {
-        quizContainer.classList.remove("hide");
-        openQuestionContainer.classList.add("hide");
-        questionText.innerText = question.question;
-        nextButton.classList.add("hide");
-
-        answerButtons.forEach((button, index) => {
-            button.innerText = question.answers[index].text;
-            button.classList.remove("correct", "wrong");
-            button.disabled = false;
-            button.onclick = () =>
-                selectAnswer(button, question.answers[index].correct);
-        });
-    } else if (question.type === "open") {
-        quizContainer.classList.add("hide");
-        openQuestionContainer.classList.remove("hide");
-        openQuestionText.innerText = question.question;
-        openAnswerInput.value = "";
-        reviewContainer.classList.add("hide");
-
-        submitAnswerButton.onclick = () => {
-            if (openAnswerInput.value.trim()) {
-                correctAnswerText.innerText = question.correctAnswer;
-                reviewContainer.classList.remove("hide");
-            } else {
-                alert("Vul een antwoord in voordat je verder gaat.");
-            }
-        };
-
-        selfEvaluateYes.onclick = () => nextQuestion();
-        selfEvaluateNo.onclick = () => nextQuestion();
-    }
-}
-
-function nextQuestion() {
-    currentQuestionIndex++;
-    if (currentQuestionIndex < questions.length) {
-        showQuestion(questions[currentQuestionIndex]);
-    } else {
-        alert("Quiz voltooid!");
-        currentQuestionIndex = 0;
-        quizContainer.classList.add("hide");
-        startContainer.classList.remove("hide");
-    }
-}
