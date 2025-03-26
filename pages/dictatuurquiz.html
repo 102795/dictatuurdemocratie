@@ -1,63 +1,96 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dictatuur Quiz</title>
-    <link rel="stylesheet" href="../styling/democratie.css">
-    <link rel="stylesheet" href="../styling/navbar.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
-</head>
-<body>
-    
-    <!--Header-->
-    <header>
-        <h1>QUIZZY</h1>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Dictatuur Quiz</title>
+        <link rel="stylesheet" href="../styling/democratie.css" />
+        <link rel="stylesheet" href="../styling/navbar.css" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap"
+            rel="stylesheet"
+        />
+    </head>
+    <body>
+        <!--Header-->
+        <header>
+            <h1>QUIZZY</h1>
 
-        <!--UI BAR-->
-        <div class="navbar">
-            <button onclick="window.location.href='/';" id="home">HOME</button>
-            <button onclick="window.location.href='quizselect.html';" id="quizselect">QUIZ SELECT</button>
-            <button onclick="window.location.href='leaderboard.html';" id="leaderboard">LEADERBOARD</button>
-        </div>
-
-        <img id="fotoquiz" src="../images/democratie.png"/>
-    </header>
-
-    <!--Quiz Title-->
-    <div class="label">
-        <h1>DICTATUUR QUIZ</h1>
-    </div>
-
-    <!-- Start Quiz Button -->
-    <div class="start-container">
-        <button id="start-btn" class="start-btn">Start Quiz</button>
-    </div>
-
-    <!-- Quiz Container -->
-    <main id="quiz-container" class="hide">
-        <div class="vraag">
-            <h3 id="question-text"></h3>
-        </div>
-
-        <div class="quiz-content">
-            <div class="antwoorden">
-                <button class="answer-btn" id="antwoord1"></button>
-                <button class="answer-btn" id="antwoord2"></button>
-                <button class="answer-btn" id="antwoord3"></button>
-                <button class="answer-btn" id="antwoord4"></button>
+            <!--UI BAR-->
+            <div class="navbar">
+                <button onclick="window.location.href='/';" id="home">
+                    HOME
+                </button>
+                <button
+                    onclick="window.location.href='quizselect.html';"
+                    id="quizselect"
+                >
+                    QUIZ SELECT
+                </button>
+                <button
+                    onclick="window.location.href='leaderboard.html';"
+                    id="leaderboard"
+                >
+                    LEADERBOARD
+                </button>
             </div>
-            
-            <div class="controls">
-                <button id="next-btn" class="next-btn btn hide">Volgende vraag</button>
-            </div>
+
+            <img id="fotoquiz" src="../images/democratie.png" />
+        </header>
+
+        <!--Quiz Title-->
+        <div class="label">
+            <h1>DICTATUUR QUIZ</h1>
         </div>
-    </main>
 
-    <div class="bottomspace"></div>
+        <!-- Start Quiz Button -->
+        <div class="start-container">
+            <button id="start-btn" class="start-btn">Start Quiz</button>
+        </div>
 
-    <script src="/scripts/dictatuurquiz.js"></script>
-</body>
+        <!-- Quiz Container -->
+        <main id="quiz-container" class="hide">
+            <div class="vraag">
+                <h3 id="question-text"></h3>
+            </div>
+
+            <div class="quiz-content">
+                <div class="antwoorden">
+                    <button class="answer-btn" id="antwoord1"></button>
+                    <button class="answer-btn" id="antwoord2"></button>
+                    <button class="answer-btn" id="antwoord3"></button>
+                    <button class="answer-btn" id="antwoord4"></button>
+                </div>
+
+                <div class="open-question-container hide">
+                    <h3 id="open-question-text"></h3>
+                    <textarea
+                        id="open-answer"
+                        placeholder="Typ hier je antwoord..."
+                    ></textarea>
+                    <button id="submit-answer" class="btn">Verstuur</button>
+
+                    <div id="review-container" class="hide">
+                        <h4>Voorbeeldantwoord:</h4>
+                        <p id="correct-answer"></p>
+                        <p>Was jouw antwoord correct?</p>
+                        <button id="self-evaluate-yes" class="btn">Ja</button>
+                        <button id="self-evaluate-no" class="btn">Nee</button>
+                    </div>
+                </div>
+
+                <div class="controls">
+                    <button id="next-btn" class="next-btn btn hide">
+                        Volgende vraag
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <div class="bottomspace"></div>
+
+        <script src="/scripts/dictatuurquiz.js"></script>
+    </body>
 </html>
