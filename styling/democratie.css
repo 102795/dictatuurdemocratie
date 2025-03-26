@@ -103,9 +103,9 @@ header h1 {
     grid-template-columns: repeat(2, 1fr);
     grid-template-rows: repeat(2, auto);
     gap: 16px;
-    width: 80%; /* Adjust as needed */
-    max-width: 600px; /* Maximum width for larger screens */
-    margin: 0 auto 20px; /* Centers the grid and adds bottom margin */
+    width: 80%; 
+    max-width: 600px; 
+    margin: 0 auto 20px; 
     justify-content: center;
 }
 

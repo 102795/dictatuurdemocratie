@@ -75,6 +75,11 @@ header h1 {
     left: 105%;
     width: 100%;
 }
+#tekstrechtsindex{
+    left: 105%;
+    width: 100%;
+    margin-left: 48px;
+}
 
 #tekstlinks {
     margin-left: 56px;
