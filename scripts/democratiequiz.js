@@ -23,8 +23,8 @@ document.addEventListener('DOMContentLoaded', function() {
             question: 'Wat is democratie?',
             answers: [
                 { text: 'Dictatuur', correct: false },
-                { text: 'Volk', correct: true },
                 { text: 'Rijkdom', correct: false },
+                { text: 'Volk', correct: true },
                 { text: 'Koning', correct: false }
             ]
         },
@@ -32,9 +32,9 @@ document.addEventListener('DOMContentLoaded', function() {
             question: 'Welk type democratie kent Nederland?',
             answers: [
                 { text: 'Direct', correct: false },
-                { text: 'Parlementair', correct: true },
+                { text: 'Oligarchie', correct: false },
                 { text: 'Autocratie', correct: false },
-                { text: 'Oligarchie', correct: false }
+                { text: 'Parlementair', correct: true }
             ]
         },
         {
@@ -49,8 +49,8 @@ document.addEventListener('DOMContentLoaded', function() {
         {
             question: 'Wie maakt de wetten in Nederland?',
             answers: [
-                { text: 'Koning', correct: false },
                 { text: 'Parlement', correct: true },
+                { text: 'Koning', correct: false },
                 { text: 'Burgers', correct: false },
                 { text: 'Politie', correct: false }
             ]
@@ -59,8 +59,8 @@ document.addEventListener('DOMContentLoaded', function() {
             question: 'Wat is een referendum?',
             answers: [
                 { text: 'Belasting', correct: false },
-                { text: 'Volksstemming', correct: true },
                 { text: 'Dictatuur', correct: false },
+                { text: 'Volksstemming', correct: true },
                 { text: 'Oorlog', correct: false }
             ]
         },
@@ -68,8 +68,8 @@ document.addEventListener('DOMContentLoaded', function() {
             question: 'Wat betekent trias politica?',
             answers: [
                 { text: 'Eénmacht', correct: false },
-                { text: 'Driemachten', correct: true },
                 { text: 'Volksstem', correct: false },
+                { text: 'Driemachten', correct: true },
                 { text: 'Regering', correct: false }
             ]
         },
@@ -85,8 +85,8 @@ document.addEventListener('DOMContentLoaded', function() {
         {
             question: 'Welke macht controleert de regering?',
             answers: [
-                { text: 'Uitvoerend', correct: false },
                 { text: 'Wetgevend', correct: true },
+                { text: 'Uitvoerend', correct: false },
                 { text: 'Rechterlijk', correct: false },
                 { text: 'Politie', correct: false }
             ]
