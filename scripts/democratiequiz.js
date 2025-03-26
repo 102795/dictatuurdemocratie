@@ -100,22 +100,35 @@ document.addEventListener('DOMContentLoaded', function() {
                 { text: '8 jaar', correct: false }
             ]
         },
-        
     ];
-    
 
-    // Start button click handler
+
+    function shuffleArray(arr) {
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]]; // Swap elementen
+        }
+    }
+
+
     startButton.addEventListener('click', startQuiz);
 
     function startQuiz() {
+
+        shuffleArray(questions);
         startContainer.classList.add('hide');
         quizContainer.classList.remove('hide');
         score = 0;
+        currentQuestionIndex = 0;
         showQuestion(questions[currentQuestionIndex]);
     }
 
     function showQuestion(question) {
         questionText.innerText = question.question;
+
+       
+        shuffleArray(question.answers);
+
         nextButton.classList.add('hide');
 
         answerButtons.forEach((button, index) => {
@@ -165,4 +178,5 @@ document.addEventListener('DOMContentLoaded', function() {
             quizContainer.classList.add('hide');
             startContainer.classList.remove('hide');
         }
-    });});
+    });
+});
