@@ -22,28 +22,28 @@ document.addEventListener('DOMContentLoaded', function() {
         {
             question: 'Wie kiest de regeringsleider in Nederland?',
             answers: [
-                { text: 'Volk', correct: false },
-                { text: 'Senaat', correct: false },
-                { text: 'Koning', correct: false },
-                { text: 'Parlement', correct: true }
+                { text: 'Het Volk', correct: false },
+                { text: 'Het Senaat', correct: false },
+                { text: 'De Koning', correct: true },
+                { text: 'Het Parlement', correct: false }
             ]
         },
         {
             question: 'Wie is in de Verenigde Staten zowel staatshoofd als regeringsleider?',
             answers: [
-                { text: 'President', correct: true },
-                { text: 'Premier', correct: false },
-                { text: 'Koning', correct: false },
-                { text: 'Senaat', correct: false }
+                { text: 'De President', correct: true },
+                { text: 'De Premier', correct: false },
+                { text: 'De Koning', correct: false },
+                { text: 'Het Senaat', correct: false }
             ]
         },
         {
             question: 'Wie kan in Nederland de regering wegsturen?',
             answers: [
-                { text: 'Koning', correct: false },
-                { text: 'Parlement', correct: true },
-                { text: 'President', correct: false },
-                { text: 'Senaat', correct: false }
+                { text: 'De Koning', correct: false },
+                { text: 'Het Parlement', correct: true },
+                { text: 'De President', correct: false },
+                { text: 'Het Senaat', correct: false }
             ]
         },
         {
@@ -51,7 +51,7 @@ document.addEventListener('DOMContentLoaded', function() {
             answers: [
                 { text: 'Goedkeuren', correct: false },
                 { text: 'Schrijven', correct: false },
-                { text: 'Ongeldig ', correct: true },
+                { text: 'Ongeldig verklaren ', correct: true },
                 { text: 'Veranderen', correct: false }
             ]
         },
@@ -76,10 +76,10 @@ document.addEventListener('DOMContentLoaded', function() {
         {
             question: 'Wie controleert de regering in Nederland?',
             answers: [
-                { text: 'President', correct: false },
-                { text: 'Koning', correct: false },
-                { text: 'Senaat', correct: false },
-                { text: 'Parlement', correct: true }
+                { text: 'De President', correct: false },
+                { text: 'De Koning', correct: false },
+                { text: 'Het Senaat', correct: false },
+                { text: 'Het Parlement', correct: true }
             ]
         },
         {
@@ -94,19 +94,19 @@ document.addEventListener('DOMContentLoaded', function() {
         {
             question: 'Wie heeft de meeste macht in Nederland?',
             answers: [
-                { text: 'Parlement', correct: true },
-                { text: 'Premier', correct: false },
-                { text: 'Koning', correct: false },
-                { text: 'President', correct: false }
+                { text: 'Het Parlement', correct: true },
+                { text: 'De Premier', correct: false },
+                { text: 'De Koning', correct: false },
+                { text: 'De President', correct: false }
             ]
         },
         {
             question: 'Wie kan zelfstandig verdragen sluiten?',
             answers: [
-                { text: 'Premier', correct: false },
-                { text: 'Koning', correct: false },
-                { text: 'President', correct: true },
-                { text: 'Parlement', correct: false }
+                { text: 'De Premier', correct: false },
+                { text: 'De Koning', correct: false },
+                { text: 'De President', correct: true },
+                { text: 'Het Parlement', correct: false }
             ]
         },
         {
@@ -130,10 +130,10 @@ document.addEventListener('DOMContentLoaded', function() {
         {
             question: 'Wie heeft de meeste invloed op de wetgeving in Nederland?',
             answers: [
-                { text: 'Parlement', correct: true },
-                { text: 'Koning', correct: false },
-                { text: 'President', correct: false },
-                { text: 'Senaat', correct: false }
+                { text: 'Het Parlement', correct: true },
+                { text: 'De Koning', correct: false },
+                { text: 'De President', correct: false },
+                { text: 'Het Senaat', correct: false }
             ]
         },
         {
@@ -141,7 +141,7 @@ document.addEventListener('DOMContentLoaded', function() {
             answers: [
                 { text: 'Geen politieke partijen in de VS', correct: false },
                 { text: 'Alleen directe verkiezingen in Nederland', correct: false },
-                { text: 'Parlementair vs presidentieel systeem', correct: true },
+                { text: 'Het parlementair en presidentieel systeem', correct: true },
                 { text: 'Geen grondwet in de VS', correct: false }
             ]
         },
