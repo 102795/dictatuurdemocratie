@@ -11,138 +11,138 @@ document.addEventListener('DOMContentLoaded', function() {
 
     const questions = [
         {
-            question: '',
+            question: 'Wat voor regeringssysteem heeft Nederland?',
             answers: [
-                { text: '', correct: true },
-                { text: '', correct: false },
-                { text: '', correct: false },
-                { text: '', correct: false }
+                { text: 'Parlementair', correct: true },
+                { text: 'Presidentieel', correct: false },
+                { text: 'Dictatoriaal', correct: false },
+                { text: 'Federaal', correct: false }
             ]
         },
         {
-            question: '',
+            question: 'Wie kiest de regeringsleider in Nederland?',
             answers: [
-                { text: '', correct: true },
-                { text: '', correct: false },
-                { text: '', correct: false },
-                { text: '', correct: false }
+                { text: 'Volk', correct: false },
+                { text: 'Senaat', correct: false },
+                { text: 'Koning', correct: false },
+                { text: 'Parlement', correct: true }
             ]
         },
         {
-            question: '',
+            question: 'Wie is in de Verenigde Staten zowel staatshoofd als regeringsleider?',
             answers: [
-                { text: '', correct: true },
-                { text: '', correct: false },
-                { text: '', correct: false },
-                { text: '', correct: false }
+                { text: 'President', correct: true },
+                { text: 'Premier', correct: false },
+                { text: 'Koning', correct: false },
+                { text: 'Senaat', correct: false }
             ]
         },
         {
-            question: '',
+            question: 'Wie kan in Nederland de regering wegsturen?',
             answers: [
-                { text: '', correct: true },
-                { text: '', correct: false },
-                { text: '', correct: false },
-                { text: '', correct: false }
+                { text: 'Koning', correct: false },
+                { text: 'Parlement', correct: true },
+                { text: 'President', correct: false },
+                { text: 'Senaat', correct: false }
             ]
         },
         {
-            question: '',
+            question: 'Wat kunnen rechters in de Verenigde Staten doen met wetten?',
             answers: [
-                { text: '', correct: true },
-                { text: '', correct: false },
-                { text: '', correct: false },
-                { text: '', correct: false }
+                { text: 'Goedkeuren', correct: false },
+                { text: 'Schrijven', correct: false },
+                { text: 'Ongeldig ', correct: true },
+                { text: 'Veranderen', correct: false }
             ]
         },
         {
-            question: '',
+            question: 'Wat kan de Amerikaanse president doen met wetten?',
             answers: [
-                { text: '', correct: true },
-                { text: '', correct: false },
-                { text: '', correct: false },
-                { text: '', correct: false }
+                { text: 'Veto uitspreken', correct: true },
+                { text: 'Veranderen', correct: false },
+                { text: 'Goedkeuren', correct: false },
+                { text: 'Afschaffen', correct: false }
             ]
         },
         {
-            question: '',
+            question: 'Waar zijn verkiezingscampagnes duurder?',
             answers: [
-                { text: '', correct: true },
-                { text: '', correct: false },
-                { text: '', correct: false },
-                { text: '', correct: false }
+                { text: 'Geen verschil', correct: false },
+                { text: 'Nederland', correct: false },
+                { text: 'Verenigde Staten', correct: true },
+                { text: 'Duitsland', correct: false }
             ]
         },
         {
-            question: '',
+            question: 'Wie controleert de regering in Nederland?',
             answers: [
-                { text: '', correct: true },
-                { text: '', correct: false },
-                { text: '', correct: false },
-                { text: '', correct: false }
+                { text: 'President', correct: false },
+                { text: 'Koning', correct: false },
+                { text: 'Senaat', correct: false },
+                { text: 'Parlement', correct: true }
             ]
         },
         {
-            question: '',
+            question: 'Waar gelden strengere stemregels?',
             answers: [
-                { text: '', correct: true },
-                { text: '', correct: false },
-                { text: '', correct: false },
-                { text: '', correct: false }
+                { text: 'Nederland', correct: false },
+                { text: 'Verenigde Staten', correct: true },
+                { text: 'Beide', correct: false },
+                { text: 'Geen verschil', correct: false }
             ]
         },
         {
-            question: '',
+            question: 'Wie heeft de meeste macht in Nederland?',
             answers: [
-                { text: '', correct: true },
-                { text: '', correct: false },
-                { text: '', correct: false },
-                { text: '', correct: false }
+                { text: 'Parlement', correct: true },
+                { text: 'Premier', correct: false },
+                { text: 'Koning', correct: false },
+                { text: 'President', correct: false }
             ]
         },
         {
-            question: '',
+            question: 'Wie kan zelfstandig verdragen sluiten?',
             answers: [
-                { text: '', correct: true },
-                { text: '', correct: false },
-                { text: '', correct: false },
-                { text: '', correct: false }
+                { text: 'Premier', correct: false },
+                { text: 'Koning', correct: false },
+                { text: 'President', correct: true },
+                { text: 'Parlement', correct: false }
             ]
         },
         {
-            question: '',
+            question: 'Wat is het belangrijkste kenmerk van het kiesstelsel in de Verenigde Staten?',
             answers: [
-                { text: '', correct: true },
-                { text: '', correct: false },
-                { text: '', correct: false },
-                { text: '', correct: false }
+                { text: 'Evenredige vertegenwoordiging', correct: false },
+                { text: 'Districten met meerderheidsstemmen', correct: true },
+                { text: 'Kiescollege', correct: false },
+                { text: 'Politieke partij-lijsten', correct: false }
             ]
         },
         {
-            question: '',
+            question: 'Hoe wordt in Nederland de regering gevormd?',
             answers: [
-                { text: '', correct: true },
-                { text: '', correct: false },
-                { text: '', correct: false },
-                { text: '', correct: false }
+                { text: 'Door de president', correct: false },
+                { text: 'Door een partij', correct: false },
+                { text: 'Door de koning', correct: false },
+                { text: 'Door het parlement', correct: true }
             ]
         },
         {
-            question: '',
+            question: 'Wie heeft de meeste invloed op de wetgeving in Nederland?',
             answers: [
-                { text: '', correct: true },
-                { text: '', correct: false },
-                { text: '', correct: false },
-                { text: '', correct: false }
+                { text: 'Parlement', correct: true },
+                { text: 'Koning', correct: false },
+                { text: 'President', correct: false },
+                { text: 'Senaat', correct: false }
             ]
         },
         {
-            question: '',
+            question: 'Wat is het belangrijkste verschil tussen de democratieën van Nederland en de Verenigde Staten?',
             answers: [
-                { text: '', correct: true },
-                { text: '', correct: false },
-                { text: '', correct: false },
-                { text: '', correct: false }
+                { text: 'Geen politieke partijen in de VS', correct: false },
+                { text: 'Alleen directe verkiezingen in Nederland', correct: false },
+                { text: 'Parlementair vs presidentieel systeem', correct: true },
+                { text: 'Geen grondwet in de VS', correct: false }
             ]
         },
     ];
