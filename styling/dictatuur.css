@@ -1,0 +1,202 @@
+@font-face {
+    font-family: headerfont;
+    src: url(../fonts/malisha/Malisha.ttf);
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-image: url("../images/achtergrond.png");
+    overflow-x: hidden;
+    min-height: 125vh;
+}
+
+header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 7.5vh;
+    background-color: #7f2222;
+}
+
+header h1 {
+    text-align: center;
+    font-family: headerfont;
+    font-size: 48px;
+}
+
+#fotoquiz {
+    position: absolute;
+    top: 4.5%;
+    left: 0;
+    width: 100%;
+    height: 60%;
+    margin-top: 24px;
+}
+
+.label {
+    font-family: headerfont;
+    position: absolute;
+    top: 66%;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 7.5vh;
+    background-color: #7f2222;
+}
+
+.start-container {
+    position: absolute;
+    top: 80%;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.start-btn,
+.answer-btn,
+.next-btn,
+#submit-answer,
+#self-evaluate-yes,
+#self-evaluate-no {
+    font-family: "headerfont";
+    background-color: #4a4a4a;
+    border: 4px solid #7f2222;
+    color: white;
+    padding: 15px 30px;
+    font-size: 20px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.start-btn:hover,
+.answer-btn:hover,
+.next-btn:hover,
+#submit-answer:hover,
+#self-evaluate-yes:hover,
+#self-evaluate-no:hover {
+    transform: scale(1.1);
+}
+
+.hide {
+    display: none;
+}
+
+#quiz-container {
+    position: absolute;
+    top: 80%;
+    width: 100%;
+}
+
+.vraag {
+    width: 100%;
+    text-align: center;
+    font-family: "headerfont";
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.quiz-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.antwoorden {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(2, auto);
+    gap: 16px;
+    width: 80%;
+    max-width: 600px;
+    margin: 0 auto 20px;
+    justify-content: center;
+}
+
+.answer-btn {
+    min-width: 140px;
+    width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+.answer-btn.correct {
+    background-color: green;
+}
+
+.answer-btn.wrong {
+    background-color: rgb(152, 0, 0);
+}
+
+.controls {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.bottomspace {
+    margin-bottom: 24px;
+}
+
+#quizcompleted {
+    position: absolute;
+    top: 100%;
+}
+
+/* Open vraag container */
+.open-question-container {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+.open-question-container h3 {
+    font-family: "headerfont";
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+#open-answer {
+    width: 80%;
+    max-width: 600px;
+    height: 100px;
+    padding: 10px;
+    font-size: 18px;
+    border: 2px solid #7f2222;
+    border-radius: 5px;
+    resize: none;
+}
+
+/* Review container */
+#review-container {
+    display: none;
+    margin-top: 20px;
+    text-align: center;
+}
+
+#review-container p {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+/* Correct en incorrect antwoorden */
+.correct {
+    background-color: green;
+    color: white;
+}
+
+.incorrect {
+    background-color: red;
+    color: white;
+}

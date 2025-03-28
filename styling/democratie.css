@@ -103,9 +103,9 @@ header h1 {
     grid-template-columns: repeat(2, 1fr);
     grid-template-rows: repeat(2, auto);
     gap: 16px;
-    width: 80%; 
-    max-width: 600px; 
-    margin: 0 auto 20px; 
+    width: 80%;
+    max-width: 600px;
+    margin: 0 auto 20px;
     justify-content: center;
 }
 
@@ -236,4 +236,49 @@ header h1 {
 #self-evaluate-yes:hover,
 #self-evaluate-no:hover {
     transform: scale(1.1);
+}
+.correct {
+    background-color: green;
+    color: white;
+}
+
+.incorrect {
+    background-color: red;
+    color: white;
+}
+/* .hide class zorgt ervoor dat de inhoud verborgen blijft */
+.hide {
+    display: none;
+}
+
+/* Styling voor de quiz container */
+#quiz-container {
+    margin-top: 20px;
+}
+
+/* Styling voor de knoppen van de antwoorden */
+.answer-btn {
+    margin: 10px;
+    padding: 10px;
+    font-size: 16px;
+}
+
+.answer-btn.correct {
+    background-color: green;
+    color: white;
+}
+
+.answer-btn.incorrect {
+    background-color: red;
+    color: white;
+}
+
+/* Styling voor open vraag container */
+#open-question-container {
+    margin-top: 20px;
+}
+
+/* Styling voor de 'Volgende vraag' knop */
+#next-btn {
+    margin-top: 20px;
 }
