@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="nl">
+<html lang="en">
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Dictatuur Quiz</title>
+        <title>Dictatuur quiz</title>
         <link rel="stylesheet" href="../styling/dictatuur.css" />
         <link rel="stylesheet" href="../styling/navbar.css" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -14,24 +14,30 @@
         />
     </head>
     <body>
-        <!-- Header -->
+        <!--Header-->
         <header>
             <h1>QUIZZY</h1>
-            <!-- UI Bar -->
+
+            <!--UI BAR-->
             <div class="navbar">
-                <button onclick="window.location.href='/';">HOME</button>
-                <button onclick="window.location.href='quizselect.html';">
+                <button onclick="window.location.href='/';" id="home">
+                    HOME
+                </button>
+                <button
+                    onclick="window.location.href='quizselect.html';"
+                    id="quizselect"
+                >
                     QUIZ SELECT
                 </button>
-                <button onclick="window.location.href='leaderboard.html';">
+                <button
+                    onclick="window.location.href='leaderboard.html';"
+                    id="leaderboard"
+                >
                     LEADERBOARD
                 </button>
             </div>
-            <img
-                id="fotoquiz"
-                src="../images/democratie.png"
-                alt="Democratie Image"
-            />
+
+            <img id="fotoquiz" src="../images/democratienederland.png" />
         </header>
 
         <!-- Quiz Title -->
@@ -48,45 +54,45 @@
         <main id="quiz-container" class="hide">
             <div class="vraag">
                 <h3 id="question-text"></h3>
+                <!-- Vraagt de vraagtekst -->
             </div>
 
-            <!-- Meerkeuzevragen sectie -->
-            <div id="multiple-choice-container" class="quiz-content">
+            <div id="multiple-choice-container">
                 <div class="antwoorden">
-                    <button class="answer-btn"></button>
-                    <button class="answer-btn"></button>
-                    <button class="answer-btn"></button>
-                    <button class="answer-btn"></button>
+                    <button class="answer-btn" id="antwoord1"></button>
+                    <button class="answer-btn" id="antwoord2"></button>
+                    <button class="answer-btn" id="antwoord3"></button>
+                    <button class="answer-btn" id="antwoord4"></button>
                 </div>
             </div>
 
-            <!-- Open vraag container -->
-            <div
-                id="open-question-container"
-                class="open-question-container hide"
-            >
+            <div id="open-question-container" class="hide">
                 <h3 id="open-question-text"></h3>
-                <textarea
+                <!-- Toegevoegde vraagtekst voor open vraag -->
+                <input
+                    type="text"
                     id="open-answer"
-                    placeholder="Je antwoord hier..."
-                ></textarea>
-                <button id="submit-answer" class="next-btn">Indienen</button>
+                    placeholder="Typ je antwoord hier..."
+                />
+                <button id="submit-answer">Indienen</button>
             </div>
 
-            <!-- Review container voor open vragen -->
             <div id="review-container" class="hide">
-                <p>Was je antwoord correct?</p>
-                <button id="self-evaluate-yes" class="next-btn">Ja</button>
-                <button id="self-evaluate-no" class="next-btn">Nee</button>
+                <p>Wil je je antwoord nakijken?</p>
+                <button id="self-evaluate-yes">Ja</button>
+                <button id="self-evaluate-no">Nee</button>
             </div>
 
-            <!-- Navigatieknop naar de volgende vraag -->
             <div class="controls">
-                <button id="next-btn" class="next-btn hide">
+                <button id="next-btn" class="next-btn btn hide">
                     Volgende vraag
                 </button>
             </div>
         </main>
+
+       
+
+        <div class="bottomspace"></div>
 
         <script src="/scripts/dictatuurquiz.js"></script>
     </body>
