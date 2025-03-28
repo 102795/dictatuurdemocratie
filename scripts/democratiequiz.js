@@ -254,7 +254,7 @@ document.addEventListener("DOMContentLoaded", function () {
         modal.classList.add("hint-modal");
         modal.innerHTML = `
             <div class="hint-content">
-                <h2>Hint</h2>
+                <h2>Juiste Antwoord</h2>
                 <p>${answer}</p>
                 <button id="close-modal-btn">Sluit</button>
             </div>

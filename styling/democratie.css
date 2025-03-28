@@ -253,10 +253,12 @@ textarea:disabled {
 }
 
 .hint-content {
-    background-color: white;
+    background-color: #7f2222;
     padding: 20px;
     border-radius: 5px;
     text-align: center;
+    color: white;
+    border: #000000 solid;
 }
 
 .hint-content h2 {
@@ -264,7 +266,7 @@ textarea:disabled {
 }
 
 .hint-content button {
-    background-color: #007bff;
+    background-color: #ffb983;
     color: white;
     border: none;
     padding: 10px;
@@ -273,5 +275,6 @@ textarea:disabled {
 }
 
 .hint-content button:hover {
-    background-color: #0056b3;
+    background-color: #7f2222;
 }
+
