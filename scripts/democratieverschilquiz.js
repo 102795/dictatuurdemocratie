@@ -5,20 +5,21 @@ document.addEventListener('DOMContentLoaded', function() {
     const questionText = document.getElementById('question-text');
     const quizContainer = document.getElementById('quiz-container');
     const startContainer = document.querySelector('.start-container');
+    const openQuestionContainer = document.getElementById(
+        "open-question-container"
+    );
+    const openAnswerInput = document.getElementById("open-answer");
+    const submitAnswerButton = document.getElementById("submit-answer");
+    const reviewContainer = document.getElementById("review-container");
+    const revealAnswerButton = document.createElement("button");
+    revealAnswerButton.innerText = "Reveal Answer";
+    revealAnswerButton.classList.add("hide");
+    reviewContainer.appendChild(revealAnswerButton);
 
     let currentQuestionIndex = 0;
     let score = 0;
 
     const questions = [
-        {
-            question: 'Wat voor regeringssysteem heeft Nederland?',
-            answers: [
-                { text: 'Parlementair', correct: true },
-                { text: 'Presidentieel', correct: false },
-                { text: 'Dictatoriaal', correct: false },
-                { text: 'Federaal', correct: false }
-            ]
-        },
         {
             question: 'Wie kiest de regeringsleider in Nederland?',
             answers: [
@@ -53,15 +54,6 @@ document.addEventListener('DOMContentLoaded', function() {
                 { text: 'Schrijven', correct: false },
                 { text: 'Ongeldig verklaren ', correct: true },
                 { text: 'Veranderen', correct: false }
-            ]
-        },
-        {
-            question: 'Wat kan de Amerikaanse president doen met wetten?',
-            answers: [
-                { text: 'Veto uitspreken', correct: true },
-                { text: 'Veranderen', correct: false },
-                { text: 'Goedkeuren', correct: false },
-                { text: 'Afschaffen', correct: false }
             ]
         },
         {
@@ -101,39 +93,12 @@ document.addEventListener('DOMContentLoaded', function() {
             ]
         },
         {
-            question: 'Wie kan zelfstandig verdragen sluiten?',
-            answers: [
-                { text: 'De Premier', correct: false },
-                { text: 'De Koning', correct: false },
-                { text: 'De President', correct: true },
-                { text: 'Het Parlement', correct: false }
-            ]
-        },
-        {
-            question: 'Wat is het belangrijkste kenmerk van het kiesstelsel in de Verenigde Staten?',
-            answers: [
-                { text: 'Evenredige vertegenwoordiging', correct: false },
-                { text: 'Districten met meerderheidsstemmen', correct: true },
-                { text: 'Kiescollege', correct: false },
-                { text: 'Politieke partij-lijsten', correct: false }
-            ]
-        },
-        {
             question: 'Hoe wordt in Nederland de regering gevormd?',
             answers: [
                 { text: 'Door de president', correct: false },
                 { text: 'Door een partij', correct: false },
                 { text: 'Door de koning', correct: false },
                 { text: 'Door het parlement', correct: true }
-            ]
-        },
-        {
-            question: 'Wie heeft de meeste invloed op de wetgeving in Nederland?',
-            answers: [
-                { text: 'Het Parlement', correct: true },
-                { text: 'De Koning', correct: false },
-                { text: 'De President', correct: false },
-                { text: 'Het Senaat', correct: false }
             ]
         },
         {
@@ -145,24 +110,53 @@ document.addEventListener('DOMContentLoaded', function() {
                 { text: 'Geen grondwet in de VS', correct: false }
             ]
         },
+        {
+            question: "Wie heeft de meeste invloed op de wetgeving in Nederland?",
+            type: "open",
+            correctAnswer:
+                "Het parlement",
+        },
+        {
+            question: "Wat is het belangrijkste kenmerk van het kiesstelsel in de Verenigde Staten?",
+            type: "open",
+            correctAnswer:
+                "Districten met meerderheidsstemmen",
+        },
+        {
+            question: "Wie kan zelfstandig verdragen sluiten?",
+            type: "open",
+            correctAnswer:
+                "De President",
+        },
+        {
+            question: "Wat kan de Amerikaanse president doen met wetten?",
+            type: "open",
+            correctAnswer:
+                "Veto uitspreken",
+        },
+        {
+            question: "Wat voor regeringssysteem heeft Nederland?",
+            type: "open",
+            correctAnswer:
+                "Parlementair",
+        },
     ];
 
 
     function shuffleArray(arr) {
         for (let i = arr.length - 1; i > 0; i--) {
             const j = Math.floor(Math.random() * (i + 1));
-            [arr[i], arr[j]] = [arr[j], arr[i]]; // Swap elementen
+            [arr[i], arr[j]] = [arr[j], arr[i]];
         }
     }
 
+    shuffleArray(questions);
 
-    startButton.addEventListener('click', startQuiz);
+    startButton.addEventListener("click", startQuiz);
 
     function startQuiz() {
-
-        shuffleArray(questions);
-        startContainer.classList.add('hide');
-        quizContainer.classList.remove('hide');
+        startContainer.classList.add("hide");
+        quizContainer.classList.remove("hide");
         score = 0;
         currentQuestionIndex = 0;
         showQuestion(questions[currentQuestionIndex]);
@@ -170,58 +164,103 @@ document.addEventListener('DOMContentLoaded', function() {
 
     function showQuestion(question) {
         questionText.innerText = question.question;
+        nextButton.classList.add("hide");
+        openQuestionContainer.classList.add("hide");
+        document
+            .getElementById("multiple-choice-container")
+            .classList.remove("hide");
+        reviewContainer.classList.add("hide");
+        revealAnswerButton.classList.add("hide");
 
-       
-        shuffleArray(question.answers);
+        if (question.type === "open") {
+            openQuestionContainer.classList.remove("hide");
+            document
+                .getElementById("multiple-choice-container")
+                .classList.add("hide");
+            openAnswerInput.value = "";
+            submitAnswerButton.disabled = true;
 
-        nextButton.classList.add('hide');
+            openAnswerInput.addEventListener("input", () => {
+                submitAnswerButton.disabled =
+                    openAnswerInput.value.trim() === "";
+            });
 
-        answerButtons.forEach((button, index) => {
-            button.innerText = question.answers[index].text;
-            button.classList.remove('correct', 'wrong');
-            button.disabled = false;
-            button.onclick = () => selectAnswer(button, question.answers[index].correct);
-        });
+            submitAnswerButton.onclick = () => {
+                // Toon de hint na indienen en activeer de knop "Volgende vraag"
+                showHintModal(question.correctAnswer);
+                nextButton.classList.remove("hide"); // "Volgende vraag" knop wordt zichtbaar
+
+                reviewContainer.innerHTML = `<p>Was jouw antwoord correct?</p>
+                    <button id="self-evaluate-yes">Goed</button>
+                    <button id="self-evaluate-no">Fout</button>`;
+                reviewContainer.classList.remove("hide");
+            };
+        } else {
+            shuffleArray(question.answers);
+            answerButtons.forEach((button, index) => {
+                button.innerText = question.answers[index].text;
+                button.classList.remove("correct", "wrong");
+                button.disabled = false;
+                button.onclick = () =>
+                    selectAnswer(button, question.answers[index].correct);
+            });
+        }
     }
 
     function selectAnswer(selectedButton, isCorrect) {
-        selectedButton.classList.add(isCorrect ? 'correct' : 'wrong');
-
+        selectedButton.classList.add(isCorrect ? "correct" : "wrong");
         if (isCorrect) {
             score++;
         }
-
-        answerButtons.forEach(button => {
+        answerButtons.forEach((button) => {
             button.disabled = true;
         });
-
-        nextButton.classList.remove('hide');
+        nextButton.classList.remove("hide");
     }
 
-    nextButton.addEventListener('click', () => {
+    nextButton.addEventListener("click", () => {
         currentQuestionIndex++;
         if (currentQuestionIndex < questions.length) {
             showQuestion(questions[currentQuestionIndex]);
         } else {
             let percentage = (score / questions.length) * 100;
-            let message = "";
-    
-            if (percentage === 100) {
-                message = "🌟 Perfecte score! Geweldig gedaan! 🎉";
-            } else if (percentage >= 80) {
-                message = "👍 Geweldig werk! Je bent bijna perfect!";
-            } else if (percentage >= 50) {
-                message = "🙂 Goed gedaan! Maar er is ruimte voor verbetering.";
-            } else {
-                message = "😅 Blijf oefenen! Je kunt het beter doen de volgende keer.";
-            }
-    
-            alert(`Quiz voltooid! 🎉 Je score: ${score}/${questions.length} (${percentage}%)\n${message}`);
-    
+            let message =
+                percentage === 100
+                    ? "🌟 Perfecte score! Geweldig gedaan! 🎉"
+                    : percentage >= 80
+                    ? "👍 Geweldig werk! Je bent bijna perfect!"
+                    : percentage >= 50
+                    ? "🙂 Goed gedaan! Maar er is ruimte voor verbetering."
+                    : "😅 Blijf oefenen! Je kunt het beter doen de volgende keer.";
+
+            alert(
+                `Quiz voltooid! 🎉 Je score: ${score}/${questions.length} (${percentage}%)\n${message}`
+            );
+
             currentQuestionIndex = 0;
-            score = 0; 
-            quizContainer.classList.add('hide');
-            startContainer.classList.remove('hide');
+            score = 0;
+            quizContainer.classList.add("hide");
+            startContainer.classList.remove("hide");
         }
     });
+
+    // Functie voor het tonen van de hint pop-up
+    function showHintModal(answer) {
+        const modal = document.createElement("div");
+        modal.classList.add("hint-modal");
+        modal.innerHTML = `
+            <div class="hint-content">
+                <h2>Juiste Antwoord</h2>
+                <p>${answer}</p>
+                <button id="close-modal-btn">Sluit</button>
+            </div>
+        `;
+        document.body.appendChild(modal);
+
+        document
+            .getElementById("close-modal-btn")
+            .addEventListener("click", () => {
+                modal.remove();
+            });
+    }
 });

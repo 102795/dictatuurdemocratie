@@ -40,20 +40,39 @@
     <main id="quiz-container" class="hide">
         <div class="vraag">
             <h3 id="question-text"></h3>
-           
+            <!-- Vraagt de vraagtekst -->
         </div>
 
-        <div class="quiz-content">
+        <div id="multiple-choice-container">
             <div class="antwoorden">
                 <button class="answer-btn" id="antwoord1"></button>
                 <button class="answer-btn" id="antwoord2"></button>
                 <button class="answer-btn" id="antwoord3"></button>
                 <button class="answer-btn" id="antwoord4"></button>
             </div>
+        </div>
+
+        <div id="open-question-container" class="hide">
+            <h3 id="open-question-text"></h3>
             
-            <div class="controls">
-                <button id="next-btn" class="next-btn btn hide">Volgende vraag</button>
-            </div>
+            <input
+                type="text"
+                id="open-answer"
+                placeholder="Typ je antwoord hier..."
+            />
+            <button id="submit-answer">Indienen</button>
+        </div>
+
+        <div id="review-container" class="hide">
+            <p>Wil je je antwoord nakijken?</p>
+            <button id="self-evaluate-yes">Ja</button>
+            <button id="self-evaluate-no">Nee</button>
+        </div>
+
+        <div class="controls">
+            <button id="next-btn" class="next-btn btn hide">
+                Volgende vraag
+            </button>
         </div>
     </main>
 
