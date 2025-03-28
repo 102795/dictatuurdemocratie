@@ -75,6 +75,11 @@ header h1 {
     width: 100%;
 }
 
+#footer .tekst {
+    margin-left: 20px;
+    color: white;
+}
+
 .navbar {
     position: absolute;
 
