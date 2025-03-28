@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verschil Democratie NL/VS Quiz</title>
+    <link rel="stylesheet" href="../styling/democratie.css">
+    <link rel="stylesheet" href="../styling/navbar.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
+</head>
+<body>
+    
+    <!--Header-->
+    <header>
+        <h1>QUIZZY</h1>
+
+        <!--UI BAR-->
+        <div class="navbar">
+            <button onclick="window.location.href='/';" id="home">HOME</button>
+            <button onclick="window.location.href='quizselect.html';" id="quizselect">QUIZ SELECT</button>
+            <button onclick="window.location.href='leaderboard.html';" id="leaderboard">LEADERBOARD</button>
+        </div>
+
+        <img id="fotoquiz" src="../images/democratienederland.png"/>
+    </header>
+
+    <!--Quiz Title-->
+    <div class="label">
+        <h1>VERSCHIL DEMOCRATIE NL EN VS QUIZ</h1>
+    </div>
+
+    <!-- Start Quiz Button -->
+    <div class="start-container">
+        <button id="start-btn" class="start-btn">Start Quiz</button>
+    </div>
+
+    <!-- Quiz Container -->
+    <main id="quiz-container" class="hide">
+        <div class="vraag">
+            <h3 id="question-text"></h3>
+           
+        </div>
+
+        <div class="quiz-content">
+            <div class="antwoorden">
+                <button class="answer-btn" id="antwoord1"></button>
+                <button class="answer-btn" id="antwoord2"></button>
+                <button class="answer-btn" id="antwoord3"></button>
+                <button class="answer-btn" id="antwoord4"></button>
+            </div>
+            
+            <div class="controls">
+                <button id="next-btn" class="next-btn btn hide">Volgende vraag</button>
+            </div>
+        </div>
+    </main>
+
+    <div class="bottomspace"></div>
+
+    <script src="/scripts/democratieverschilquiz.js"></script>
+</body>
+</html>
